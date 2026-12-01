@@ -3,6 +3,11 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Bot commits from "Update market data" don't trigger push events, so redeploy when it finishes.
+  workflow_run:
+    workflows: ["Update market data"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
