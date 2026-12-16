@@ -555,7 +555,7 @@ export const portfolio: PortfolioSnapshot = {
       cashApprox: 450.67,
       picks: december2026Picks,
       summary:
-        "Cycle 4 — late rebalance on Dec 1 (the scheduled Nov 28 run was missed). The macro read moved from Stagflation Risk to Hawkish Tightening: hiring recovered (+165k in October), inflation stayed sticky, and markets price a near-certain Fed hike on Dec 9. That loosened the tech and financials caps, so MSFT, NVDA and Berkshire came back in, joined by RTX and P&G. Sold ServiceNow (−31% after a software selloff), Exxon, SpaceX, Southern Co and Federal Realty. No safety-net sweep, since the account was down for the month. New this cycle: a small overnight swing-trade test (see Rules); its $200 sits in cash alongside the $250 floor.",
+        "Cycle 4 — late rebalance on Dec 1 (the scheduled Nov 28 run was missed). The macro read moved from Stagflation Risk to Hawkish Tightening: hiring recovered (+165k in October), inflation stayed sticky, and markets price a near-certain Fed hike on Dec 9. That loosened the tech and financials caps, so MSFT, NVDA and Berkshire came back in, joined by RTX and P&G. Sold ServiceNow (−31% after a software selloff), Exxon, SpaceX, Southern Co and Federal Realty. No safety-net sweep, since the account was down for the month. New this cycle: a small overnight swing-trade test (see Rules); its $200 sits in cash alongside the $250 floor. Update, Dec 16: all of this engine's automated execution — the monthly rebalance and the swing-trade test alike — is paused. Live trading on the account has been handed to a different system (Cursor). Positions above are held as of the pause; this page will stop reflecting new trades until automation resumes.",
     },
     {
       id: "2026-10",
@@ -606,7 +606,8 @@ export const portfolio: PortfolioSnapshot = {
       "One order per stock per rebalance — no duplicate placements",
       "Won’t repurchase a loser within 30 days (wash-sale guard)",
       "No leveraged, inverse, or volatility products",
-      "Swing-trade test (new, Dec 2026): a separate $200 slice buys QQQ near the close on down days (never Fridays) and sells at the next morning's open — capped at $400, paused automatically if it falls below $100",
+      "Swing-trade test (Dec 2026, now paused): a separate $200 slice buys QQQ near the close on down days (never Fridays) and sells at the next morning's open — capped at $400, paused automatically if it falls below $100",
+      "Paused Dec 16, 2026: all automated execution (rebalance + swing-trade test) is on hold; live trading has moved to a different system",
     ],
   },
 };
