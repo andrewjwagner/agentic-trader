@@ -4,8 +4,9 @@ import { formatMoney, formatPct } from "./lib/format";
 import type { PortfolioMarks } from "./lib/usePortfolioMarks";
 import { HeroChart } from "./components/HeroChart";
 import { MonthPicks } from "./components/MonthPicks";
-import { VsSpyChart } from "./components/VsSpyChart";
 import { ResearchStack } from "./components/ResearchStack";
+import { TapeResults } from "./components/TapeResults";
+import { VsSpyChart } from "./components/VsSpyChart";
 
 const fadeUp = {
   initial: { opacity: 0, y: 18 },
@@ -50,6 +51,9 @@ export function App({ marks }: Props) {
         <ul className="nav-links">
           <li>
             <a href="#performance">Performance</a>
+          </li>
+          <li>
+            <a href="#tape">Tape</a>
           </li>
           <li>
             <a href="#picks">Picks</a>
@@ -248,6 +252,49 @@ export function App({ marks }: Props) {
               spyReturnPct={spyReturnPct}
               inception={portfolio.inception}
             />
+          </div>
+        </section>
+
+        <section id="tape">
+          <div className="shell">
+            <div className="section-head">
+              <p className="section-kicker">Account ••8542 · from Thu 12/17/2026</p>
+              <h2 className="section-title">Tape Trader</h2>
+              <p className="section-sub">
+                Rest of December 2026. Prior automation paused 12/16/2026 —
+                overnight QQQ swing sleeve and monthly picks. First session
+                Thu 12/17/2026.
+              </p>
+            </div>
+
+            <dl className="meta-row">
+              <div>
+                <dt>Signal</dt>
+                <dd>SPY 3-minute 9-EMA (close) vs session VWAP (OHLC-4)</dd>
+              </div>
+              <div>
+                <dt>Entry</dt>
+                <dd>Cross above: 1 DTE call. Cross below: 1 DTE put.</dd>
+              </div>
+              <div>
+                <dt>Size</dt>
+                <dd>1 contract. Nearest strike, ask at or under $300, delta at least 0.25, else skip.</dd>
+              </div>
+              <div>
+                <dt>Exit</dt>
+                <dd>Opposite cross, or −30% hard stop.</dd>
+              </div>
+              <div>
+                <dt>Flat</dt>
+                <dd>3:45 PM ET. Nothing overnight.</dd>
+              </div>
+              <div>
+                <dt>Limits</dt>
+                <dd>Max 1 open position. Day stops at −$300 realized.</dd>
+              </div>
+            </dl>
+
+            <TapeResults />
           </div>
         </section>
 
