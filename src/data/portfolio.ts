@@ -30,7 +30,11 @@ export interface MonthBook {
   summary?: string;
   /** ISO date this book became live (rebalance day). First month defaults to inception. */
   startDate?: string;
-  /** Cash held while this book was/is live. Falls back to snapshot cashApprox. */
+  /**
+   * Cash held while this book was/is live. Falls back to snapshot cashApprox.
+   * On the active book this is equity cash before Tape Trader's closed
+   * options P&L. The performance cards add that P&L from the daily log.
+   */
   cashApprox?: number;
   /**
    * Closed months only: account NAV at month-end rebalance.
@@ -47,6 +51,7 @@ export interface PortfolioSnapshot {
   inception: string;
   asOf: string;
   startingCapital: number;
+  /** Equity-book cash before Tape Trader's closed options P&L. */
   cashApprox: number;
   cashFloor: number;
   /** Newest first recommended; active month should be status: "active". */
@@ -517,22 +522,18 @@ const october2026Picks: MonthPick[] = [
 ];
 
 const december2026Picks: MonthPick[] = [
-  { symbol: "LLY", name: "Eli Lilly", shares: 0.128115, entryPrice: 1196.89, lastPrice: 1383.34, score: 80, sleeve: "core", notes: "Extended hold — GLP-1 thesis intact" },
-  { symbol: "LMT", name: "Lockheed Martin", shares: 0.284676, entryPrice: 562.92, lastPrice: 599.955, score: 78, sleeve: "core", notes: "Extended hold — record backlog" },
-  { symbol: "CVX", name: "Chevron", shares: 0.836568, entryPrice: 198.48, lastPrice: 213.75, score: 76, sleeve: "core", notes: "Extended hold; Brent is near the $90 line that would break the thesis" },
-  { symbol: "BRK.B", name: "Berkshire Hathaway", shares: 0.260231, entryPrice: 576.41, lastPrice: 576.41, score: 74, sleeve: "core", notes: "New — cheap, defensive financial; insurance float earns more as rates rise" },
-  { symbol: "MSFT", name: "Microsoft", shares: 0.314749, entryPrice: 476.5701, lastPrice: 476.57, score: 72, sleeve: "core", notes: "New — back in now that Info Tech's cap is 2" },
-  { symbol: "COP", name: "ConocoPhillips", shares: 1.161842, entryPrice: 138.05, lastPrice: 140.3257, score: 72, sleeve: "core", notes: "Held, trimmed back to target" },
-  { symbol: "NVDA", name: "NVIDIA", shares: 0.952086, entryPrice: 157.5487, lastPrice: 157.55, score: 70, sleeve: "core", notes: "New — about 35% below its October high after the chip selloff" },
-  { symbol: "LIN", name: "Linde", shares: 0.311258, entryPrice: 514.02, lastPrice: 524.67, score: 70, sleeve: "core", notes: "Held, trimmed back to target" },
-  { symbol: "MRK", name: "Merck", shares: 1.241616, entryPrice: 144.32, lastPrice: 141.735, score: 68, sleeve: "politician", notes: "Politician slot — fresh congressional purchases disclosed in November" },
-  { symbol: "JPM", name: "JPMorgan", shares: 0.510527, entryPrice: 358.67, lastPrice: 323.79, score: 68, sleeve: "core", notes: "Held — rate hikes support lending income" },
-  { symbol: "RTX", name: "RTX", shares: 0.747458, entryPrice: 200.68, lastPrice: 200.68, score: 68, sleeve: "core", notes: "New — defense demand" },
-  { symbol: "PG", name: "Procter & Gamble", shares: 0.872701, entryPrice: 171.88, lastPrice: 171.88, score: 68, sleeve: "core", notes: "New — defensive hedge heading into a likely Fed hike" },
-  { symbol: "GOOGL", name: "Alphabet", shares: 0.54407, entryPrice: 336.04, lastPrice: 299.5037, score: 68, sleeve: "core", notes: "Held, trimmed back to target; on watch" },
-  { symbol: "GS", name: "Goldman Sachs", shares: 0.205602, entryPrice: 1023.34, lastPrice: 846.935, score: 66, sleeve: "core" },
-  { symbol: "NEE", name: "NextEra Energy", shares: 1.905565, entryPrice: 84.28, lastPrice: 85.54, score: 66, sleeve: "core", notes: "Held as the one utility; trimmed back to target" },
-  { symbol: "USFR", name: "WisdomTree Floating Rate Treasury Fund", shares: 0.882647, entryPrice: 50.41, lastPrice: 50.395, score: 0, sleeve: "safety-net", notes: "Safety net — no new sweep this cycle (the account was down for the month)" },
+  { symbol: "LLY", name: "Eli Lilly", shares: 0.128115, entryPrice: 1196.89, lastPrice: 1330.45, score: 80, sleeve: "core", notes: "Extended hold — GLP-1 thesis intact" },
+  { symbol: "LMT", name: "Lockheed Martin", shares: 0.284676, entryPrice: 562.92, lastPrice: 582.65, score: 78, sleeve: "core", notes: "Extended hold — record backlog" },
+  { symbol: "CVX", name: "Chevron", shares: 0.836568, entryPrice: 198.48, lastPrice: 197.7749, score: 76, sleeve: "core", notes: "Extended hold; Brent is near the $90 line that would break the thesis" },
+  { symbol: "BRK.B", name: "Berkshire Hathaway", shares: 0.260231, entryPrice: 576.41, lastPrice: 567.8927, score: 74, sleeve: "core", notes: "New — cheap, defensive financial; insurance float earns more as rates rise" },
+  { symbol: "NVDA", name: "NVIDIA", shares: 0.952086, entryPrice: 157.55, lastPrice: 136.29, score: 70, sleeve: "core", notes: "New — about 35% below its October high after the chip selloff" },
+  { symbol: "LIN", name: "Linde", shares: 0.311258, entryPrice: 514.01, lastPrice: 495.96, score: 70, sleeve: "core", notes: "Held, trimmed back to target" },
+  { symbol: "MRK", name: "Merck", shares: 1.241616, entryPrice: 144.32, lastPrice: 138.2, score: 68, sleeve: "politician", notes: "Politician slot — fresh congressional purchases disclosed in November" },
+  { symbol: "RTX", name: "RTX", shares: 0.747458, entryPrice: 200.68, lastPrice: 197.4, score: 68, sleeve: "core", notes: "New — defense demand" },
+  { symbol: "PG", name: "Procter & Gamble", shares: 0.872701, entryPrice: 171.88, lastPrice: 172.55, score: 68, sleeve: "core", notes: "New — defensive hedge heading into a likely Fed hike" },
+  { symbol: "GS", name: "Goldman Sachs", shares: 0.205602, entryPrice: 1023.34, lastPrice: 814, score: 66, sleeve: "core" },
+  { symbol: "NEE", name: "NextEra Energy", shares: 1.905565, entryPrice: 84.27, lastPrice: 81.63, score: 66, sleeve: "core", notes: "Held as the one utility; trimmed back to target" },
+  { symbol: "USFR", name: "WisdomTree Floating Rate Treasury Fund", shares: 0.882647, entryPrice: 50.41, lastPrice: 50.4606, score: 0, sleeve: "safety-net", notes: "Safety net — no new sweep this cycle (the account was down for the month)" },
 ];
 
 export const portfolio: PortfolioSnapshot = {
@@ -542,9 +543,9 @@ export const portfolio: PortfolioSnapshot = {
   tagline:
     "An AI stock picker that chooses about 15 stocks each month from macro news and recent political trades, starting with $3,000, tracked in public.",
   inception: "2026-08-10",
-  asOf: "2026-12-01",
+  asOf: "2026-12-17",
   startingCapital: 3000,
-  cashApprox: 450.67,
+  cashApprox: 1038.51,
   cashFloor: 250,
   months: [
     {
@@ -552,10 +553,10 @@ export const portfolio: PortfolioSnapshot = {
       label: "December 2026",
       status: "active",
       startDate: "2026-12-01",
-      cashApprox: 450.67,
+      cashApprox: 1038.51,
       picks: december2026Picks,
       summary:
-        "Cycle 4 — late rebalance on Dec 1 (the scheduled Nov 28 run was missed). The macro read moved from Stagflation Risk to Hawkish Tightening: hiring recovered (+165k in October), inflation stayed sticky, and markets price a near-certain Fed hike on Dec 9. That loosened the tech and financials caps, so MSFT, NVDA and Berkshire came back in, joined by RTX and P&G. Sold ServiceNow (−31% after a software selloff), Exxon, SpaceX, Southern Co and Federal Realty. No safety-net sweep, since the account was down for the month. New this cycle: a small overnight swing-trade test (see Rules); its $200 sits in cash alongside the $250 floor. Update, Dec 16: the prior automation — monthly rebalance and the overnight QQQ swing sleeve — is paused. Positions above are held as of the pause. Rest of December, from Thu 12/17/2026: Tape Trader day-trades the Robinhood agentic account ending 8542. SPY 3-minute 9-EMA (on close) vs session VWAP (OHLC-4). A cross above buys a 1 DTE call; a cross below buys a 1 DTE put. 1 contract, nearest strike with ask at or under $300 and delta at least 0.25, otherwise skip. Exit on the opposite cross or a −30% hard stop. Flatten at 3:45 PM ET; nothing overnight. Max 1 open position. Stops for the day at −$300 realized.",
+        "Cycle 4 — late rebalance on Dec 1 (the scheduled Nov 28 run was missed). The macro read moved from Stagflation Risk to Hawkish Tightening: hiring recovered (+165k in October), inflation stayed sticky, and markets price a near-certain Fed hike on Dec 9. That loosened the tech and financials caps, so MSFT, NVDA and Berkshire came back in, joined by RTX and P&G. Sold ServiceNow (−31% after a software selloff), Exxon, SpaceX, Southern Co and Federal Realty. No safety-net sweep, since the account was down for the month. New this cycle: a small overnight swing-trade test (see Rules); its $200 sits in cash alongside the $250 floor. Update, Dec 16: the prior automation — monthly rebalance and the overnight QQQ swing sleeve — is paused. Update, Dec 17: sold MSFT, COP, JPM, and GOOGL at 9:30 AM ET, realizing −$93.98. Twelve equity positions remain. Cash before Tape Trader's closed options P&L is $1,038.51; total value includes that P&L from the daily log. From Thu 12/17/2026, Tape Trader day-trades account ••8542. SPY 3-minute 9-EMA (on close) vs session VWAP (OHLC-4). A cross above buys a 1 DTE call; a cross below buys a 1 DTE put. 1 contract, nearest strike with ask at or under $300 and delta at least 0.25, otherwise skip. Exit on the opposite cross or a −30% hard stop. Flatten at 3:30 PM ET (last new entry 3:27 PM ET); nothing overnight. Max 1 open position. Stops for the day at −$300 realized.",
     },
     {
       id: "2026-10",
@@ -607,8 +608,8 @@ export const portfolio: PortfolioSnapshot = {
       "Won’t repurchase a loser within 30 days (wash-sale guard)",
       "No leveraged, inverse, or volatility products",
       "Swing-trade test (Dec 2026, paused 12/16/2026): a separate $200 slice buys QQQ near the close on down days (never Fridays) and sells at the next morning's open — capped at $400, paused automatically if it falls below $100",
-      "Paused 12/16/2026: the prior agent's monthly rebalance and overnight QQQ swing sleeve are on hold. Live day trading on the account ending 8542 is Tape Trader, starting Thu 12/17/2026",
-      "Tape Trader (from Thu 12/17/2026): SPY 3-minute 9-EMA on close vs session VWAP (OHLC-4). A cross above buys a 1 DTE SPY call; a cross below buys a 1 DTE put. 1 contract, nearest strike with ask at or under $300 and delta at least 0.25, otherwise skip. Exit on the opposite cross or a −30% hard stop. Flatten at 3:45 PM ET; nothing held overnight. Max 1 open position. Stops for the day at −$300 realized",
+      "Paused 12/16/2026: the prior agent's monthly rebalance and overnight QQQ swing sleeve are on hold. Live day trading on account ••8542 is Tape Trader, starting Thu 12/17/2026",
+      "Tape Trader (from Thu 12/17/2026): SPY 3-minute 9-EMA on close vs session VWAP (OHLC-4). A cross above buys a 1 DTE SPY call; a cross below buys a 1 DTE put. 1 contract, nearest strike with ask at or under $300 and delta at least 0.25, otherwise skip. Exit on the opposite cross or a −30% hard stop. Flatten at 3:30 PM ET (last new entry 3:27 PM ET); nothing held overnight. Max 1 open position. Stops for the day at −$300 realized",
     ],
   },
 };
@@ -619,6 +620,12 @@ export function yahooSymbol(symbol: string): string {
 
 export function investedCapital(p: PortfolioSnapshot = portfolio): number {
   return p.startingCapital;
+}
+
+/** Active book's cash before Tape Trader's closed options P&L. */
+export function cashBaseline(p: PortfolioSnapshot = portfolio): number {
+  const book = activeMonth(p);
+  return book.cashApprox ?? p.cashApprox;
 }
 
 /** Months newest-first for display. */

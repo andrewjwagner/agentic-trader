@@ -169,6 +169,22 @@ export function parseSpyOptionsDaily(data: unknown): SpyOptionsDaily | null {
   };
 }
 
+/**
+ * Closed Tape Trader P&L to add to equity-book cash.
+ * `monthToDate.realizedPnl` is the running total the daily publish keeps.
+ * The session list is used when it is ahead of that total, so a newly
+ * logged day is not dropped, and a day list that is only a window does
+ * not replace a larger published total.
+ */
+export function cumulativeRealizedPnl(book: SpyOptionsDaily | null): number {
+  if (!book) return 0;
+  const fromDays = book.days.reduce((sum, day) => sum + day.realizedPnl, 0);
+  const published = book.monthToDate.realizedPnl;
+  if (fromDays === 0 || published === 0) return published || fromDays;
+  if (Math.sign(fromDays) !== Math.sign(published)) return fromDays;
+  return Math.abs(published) >= Math.abs(fromDays) ? published : fromDays;
+}
+
 function dailyFileUrl(): string {
   const base = import.meta.env?.BASE_URL ?? "/agentic-trader/";
   return `${base}spy-options-daily.json`;

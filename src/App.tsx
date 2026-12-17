@@ -24,6 +24,8 @@ export function App({ marks }: Props) {
     totalValue,
     totalPnl,
     totalReturnPct,
+    cash,
+    totalsReady,
     winners,
     losers,
     closedWinners,
@@ -135,8 +137,9 @@ export function App({ marks }: Props) {
                 <h2 className="section-title">Performance</h2>
                 <p className="section-sub">
                   Account value vs. the ${portfolio.startingCapital.toLocaleString()}{" "}
-                  started on {portfolio.inception}. Chart compares to the S&amp;P 500
-                  (SPY) over the same period. Refresh reloads the latest price snapshot
+                  started on {portfolio.inception}. Cash includes Tape Trader&apos;s
+                  closed SPY-options P&amp;L. Chart compares to the S&amp;P 500 (SPY)
+                  over the same period. Refresh reloads the latest price snapshot
                   (updated on deploy and hourly on weekdays).
                 </p>
               </div>
@@ -176,7 +179,11 @@ export function App({ marks }: Props) {
                   )}
                 </p>
                 <p className="stat-meta">
-                  Stocks + ~{formatMoney(portfolio.cashApprox, 0)} cash
+                  {cash == null ? (
+                    <span className="skeleton" />
+                  ) : (
+                    <>Stocks + ~{formatMoney(cash, 0)} cash</>
+                  )}
                 </p>
               </div>
               <div className="stat">
@@ -197,7 +204,7 @@ export function App({ marks }: Props) {
                     formatMoney(totalPnl, 0)
                   )}
                 </p>
-                <p className="stat-meta">Unrealized + cash vs. start</p>
+                <p className="stat-meta">Equity + cash vs. start</p>
               </div>
               <div className="stat">
                 <p className="stat-label">Return</p>
@@ -225,7 +232,7 @@ export function App({ marks }: Props) {
                     vsSpyPct == null ? "" : vsSpyPct >= 0 ? "pos" : "neg"
                   }`}
                 >
-                  {historyLoading && vsSpyPct == null ? (
+                  {(historyLoading || !totalsReady) && vsSpyPct == null ? (
                     <span className="skeleton" />
                   ) : vsSpyPct == null ? (
                     "—"
@@ -286,7 +293,7 @@ export function App({ marks }: Props) {
               </div>
               <div>
                 <dt>Flat</dt>
-                <dd>3:45 PM ET. Nothing overnight.</dd>
+                <dd>3:30 PM ET. Last new entry 3:27 PM ET. Nothing overnight.</dd>
               </div>
               <div>
                 <dt>Limits</dt>
