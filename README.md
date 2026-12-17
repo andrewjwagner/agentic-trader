@@ -31,6 +31,10 @@ npm run fetch-market-data   # local; respects FINNHUB_API_KEY env var
 
 **Refreshing `baked-history.json`:** since neither free API reliably serves history, refresh this file periodically (e.g. as part of the monthly rebalance run, which already has reliable brokerage API access) by pulling daily closes for `SPY` + every symbol in `allPickSymbols()` since `portfolio.inception`, merging by date (new data wins), and committing the result. This is the same kind of baked-snapshot discipline the rest of this site's data already uses (`lastPrice` on picks, `market-data.json` on deploy) — nothing new conceptually, just applied to history instead of point-in-time quotes.
 
+## Tape Trader daily results
+
+`public/spy-options-daily.json` is the live day-trading log (account shown only as ••8542). The page fetches it at runtime from the Pages base path (`/agentic-trader/spy-options-daily.json`), so a once-a-day overwrite needs no code change. An external script replaces that file through the GitHub contents API after the close. The hourly market-data job commits only `public/market-data.json`.
+
 ## Benchmark
 
 The Performance chart indexes **Agentic Trader** and **S&P 500 (SPY)** to 100 at inception. SPY is price return only (not dividend-adjusted). Both lines use the same trading days since `portfolio.inception`.

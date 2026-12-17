@@ -555,7 +555,7 @@ export const portfolio: PortfolioSnapshot = {
       cashApprox: 450.67,
       picks: december2026Picks,
       summary:
-        "Cycle 4 — late rebalance on Dec 1 (the scheduled Nov 28 run was missed). The macro read moved from Stagflation Risk to Hawkish Tightening: hiring recovered (+165k in October), inflation stayed sticky, and markets price a near-certain Fed hike on Dec 9. That loosened the tech and financials caps, so MSFT, NVDA and Berkshire came back in, joined by RTX and P&G. Sold ServiceNow (−31% after a software selloff), Exxon, SpaceX, Southern Co and Federal Realty. No safety-net sweep, since the account was down for the month. New this cycle: a small overnight swing-trade test (see Rules); its $200 sits in cash alongside the $250 floor. Update, Dec 16: all of this engine's automated execution — the monthly rebalance and the swing-trade test alike — is paused. Live trading on the account has been handed to a different system (Cursor). Positions above are held as of the pause; this page will stop reflecting new trades until automation resumes.",
+        "Cycle 4 — late rebalance on Dec 1 (the scheduled Nov 28 run was missed). The macro read moved from Stagflation Risk to Hawkish Tightening: hiring recovered (+165k in October), inflation stayed sticky, and markets price a near-certain Fed hike on Dec 9. That loosened the tech and financials caps, so MSFT, NVDA and Berkshire came back in, joined by RTX and P&G. Sold ServiceNow (−31% after a software selloff), Exxon, SpaceX, Southern Co and Federal Realty. No safety-net sweep, since the account was down for the month. New this cycle: a small overnight swing-trade test (see Rules); its $200 sits in cash alongside the $250 floor. Update, Dec 16: the prior automation — monthly rebalance and the overnight QQQ swing sleeve — is paused. Positions above are held as of the pause. Rest of December, from Thu 12/17/2026: Tape Trader day-trades the Robinhood agentic account ending 8542. SPY 3-minute 9-EMA (on close) vs session VWAP (OHLC-4). A cross above buys a 1 DTE call; a cross below buys a 1 DTE put. 1 contract, nearest strike with ask at or under $300 and delta at least 0.25, otherwise skip. Exit on the opposite cross or a −30% hard stop. Flatten at 3:45 PM ET; nothing overnight. Max 1 open position. Stops for the day at −$300 realized.",
     },
     {
       id: "2026-10",
@@ -606,8 +606,9 @@ export const portfolio: PortfolioSnapshot = {
       "One order per stock per rebalance — no duplicate placements",
       "Won’t repurchase a loser within 30 days (wash-sale guard)",
       "No leveraged, inverse, or volatility products",
-      "Swing-trade test (Dec 2026, now paused): a separate $200 slice buys QQQ near the close on down days (never Fridays) and sells at the next morning's open — capped at $400, paused automatically if it falls below $100",
-      "Paused Dec 16, 2026: all automated execution (rebalance + swing-trade test) is on hold; live trading has moved to a different system",
+      "Swing-trade test (Dec 2026, paused 12/16/2026): a separate $200 slice buys QQQ near the close on down days (never Fridays) and sells at the next morning's open — capped at $400, paused automatically if it falls below $100",
+      "Paused 12/16/2026: the prior agent's monthly rebalance and overnight QQQ swing sleeve are on hold. Live day trading on the account ending 8542 is Tape Trader, starting Thu 12/17/2026",
+      "Tape Trader (from Thu 12/17/2026): SPY 3-minute 9-EMA on close vs session VWAP (OHLC-4). A cross above buys a 1 DTE SPY call; a cross below buys a 1 DTE put. 1 contract, nearest strike with ask at or under $300 and delta at least 0.25, otherwise skip. Exit on the opposite cross or a −30% hard stop. Flatten at 3:45 PM ET; nothing held overnight. Max 1 open position. Stops for the day at −$300 realized",
     ],
   },
 };
