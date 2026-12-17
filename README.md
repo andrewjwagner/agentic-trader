@@ -35,6 +35,8 @@ npm run fetch-market-data   # local; respects FINNHUB_API_KEY env var
 
 `public/spy-options-daily.json` is the live day-trading log (account shown only as ••8542). The page fetches it at runtime from the Pages base path (`/agentic-trader/spy-options-daily.json`), so a once-a-day overwrite needs no code change. An external script replaces that file through the GitHub contents API after the close. The hourly market-data job commits only `public/market-data.json`.
 
+The performance cards add that file's cumulative closed P&L (`monthToDate.realizedPnl`, or the session sum when it is ahead) to the active book's `cashApprox`. That baseline is equity cash only — it does not include Tape Trader P&L — so the 4:05 PM ET overwrite updates total value, cash, P&L, return, and vs S&P 500 with no code change. Keep a lifetime total in `monthToDate.realizedPnl` (or in the day list) if a new month should carry prior closed P&L forward.
+
 ## Benchmark
 
 The Performance chart indexes **Agentic Trader** and **S&P 500 (SPY)** to 100 at inception. SPY is price return only (not dividend-adjusted). Both lines use the same trading days since `portfolio.inception`.

@@ -2,14 +2,21 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   activeMonth,
   bakedQuotes,
+  cashBaseline,
   closedMonths,
   closedPickReturnPct,
   investedCapital,
-  portfolio,
   type MonthPick,
 } from "../data/portfolio";
-import type { ComparisonPoint, ComparisonResult } from "./benchmark";
+import {
+  accountTotals,
+  alignLatestPointToAccount,
+  vsSpyFromReturns,
+  type ComparisonPoint,
+  type ComparisonResult,
+} from "./benchmark";
 import { fetchMarketDataJson, type QuoteMap } from "./quotes";
+import { cumulativeRealizedPnl, fetchSpyOptionsDaily } from "./spyOptions";
 
 export interface PositionMark {
   symbol: string;
@@ -44,9 +51,13 @@ export interface PortfolioMarks {
   quotes: QuoteMap;
   positions: PositionMark[];
   equityValue: number | null;
+  /** Equity cash plus closed Tape Trader P&L. Null until that log loads. */
+  cash: number | null;
   totalValue: number | null;
   totalPnl: number | null;
   totalReturnPct: number | null;
+  /** False until the options log has been read (success or failure). */
+  totalsReady: boolean;
   winners: PositionMark[];
   losers: PositionMark[];
   closedWinners: ClosedPositionMark[];
@@ -133,6 +144,7 @@ export function usePortfolioMarks(): PortfolioMarks {
   const [comparison, setComparison] = useState<ComparisonResult>(emptyComparison);
   const [historyLoading, setHistoryLoading] = useState(true);
   const [historyError, setHistoryError] = useState<string | null>(null);
+  const [tapePnl, setTapePnl] = useState<number | null>(null);
 
   const applySnapshot = useCallback((snapshot: Awaited<ReturnType<typeof fetchMarketDataJson>>) => {
     if (!snapshot) return false;
@@ -172,15 +184,27 @@ export function usePortfolioMarks(): PortfolioMarks {
     }
   }, [applySnapshot]);
 
+  const loadTape = useCallback(async () => {
+    const book = await fetchSpyOptionsDaily();
+    setTapePnl(cumulativeRealizedPnl(book));
+  }, []);
+
   useEffect(() => {
     void loadSnapshot();
   }, [loadSnapshot]);
+
+  useEffect(() => {
+    void loadTape();
+  }, [loadTape]);
 
   const refresh = useCallback(async () => {
     setRefreshing(true);
     setRefreshError(null);
     try {
-      const snapshot = await fetchMarketDataJson(true);
+      const [snapshot] = await Promise.all([
+        fetchMarketDataJson(true),
+        loadTape(),
+      ]);
       if (!snapshot) {
         setRefreshError("Couldn't reload price snapshot — try again in a moment.");
         return;
@@ -192,7 +216,7 @@ export function usePortfolioMarks(): PortfolioMarks {
     } finally {
       setRefreshing(false);
     }
-  }, [applySnapshot]);
+  }, [applySnapshot, loadTape]);
 
   const positions = useMemo(
     () => active.picks.map((h) => markActivePick(h, quotes)),
@@ -201,10 +225,33 @@ export function usePortfolioMarks(): PortfolioMarks {
 
   const costBasis = positions.reduce((s, p) => s + p.cost, 0);
   const equityValue = positions.reduce((s, p) => s + (p.marketValue as number), 0);
-  const totalValue = equityValue + portfolio.cashApprox;
   const invested = investedCapital();
-  const totalPnl = totalValue - invested;
-  const totalReturnPct = invested > 0 ? (totalPnl / invested) * 100 : null;
+  const totals =
+    tapePnl == null
+      ? null
+      : accountTotals({
+          equityValue,
+          cashBaseline: cashBaseline(),
+          tapeRealizedPnl: tapePnl,
+          startingCapital: invested,
+        });
+  const cash = totals?.cash ?? null;
+  const totalValue = totals?.totalValue ?? null;
+  const totalPnl = totals?.totalPnl ?? null;
+  const totalReturnPct = totals?.totalReturnPct ?? null;
+  const comparisonSeries =
+    totalValue == null
+      ? comparison.series
+      : alignLatestPointToAccount(
+          comparison.series,
+          totalValue,
+          invested,
+        );
+  const portfolioBenchReturnPct = tapePnl == null ? null : totalReturnPct;
+  const vsSpyPct =
+    tapePnl == null
+      ? null
+      : vsSpyFromReturns(totalReturnPct, comparison.spyReturnPct);
 
   const ranked = [...positions]
     .filter((p) => p.returnPct != null)
@@ -248,9 +295,11 @@ export function usePortfolioMarks(): PortfolioMarks {
     quotes,
     positions,
     equityValue,
+    cash,
     totalValue,
     totalPnl,
     totalReturnPct,
+    totalsReady: tapePnl != null,
     winners,
     losers,
     closedWinners,
@@ -264,9 +313,9 @@ export function usePortfolioMarks(): PortfolioMarks {
     refreshError,
     activeMonthId: active.id,
     activeMonthLabel: active.label,
-    comparisonSeries: comparison.series,
-    vsSpyPct: comparison.vsSpyPct,
-    portfolioBenchReturnPct: comparison.portfolioReturnPct,
+    comparisonSeries,
+    vsSpyPct,
+    portfolioBenchReturnPct,
     spyReturnPct: comparison.spyReturnPct,
     historyLoading,
     historyError,

@@ -202,3 +202,57 @@ export function buildComparisonSeries(args: {
     endDate: last.date,
   };
 }
+
+/** Live account value from equity marks, equity-book cash, and closed options P&L. */
+export function accountTotals(args: {
+  equityValue: number;
+  cashBaseline: number;
+  tapeRealizedPnl: number;
+  startingCapital: number;
+}): {
+  cash: number;
+  totalValue: number;
+  totalPnl: number;
+  totalReturnPct: number | null;
+} {
+  const cash = args.cashBaseline + args.tapeRealizedPnl;
+  const totalValue = args.equityValue + cash;
+  const totalPnl = totalValue - args.startingCapital;
+  const totalReturnPct =
+    args.startingCapital > 0 ? (totalPnl / args.startingCapital) * 100 : null;
+  return { cash, totalValue, totalPnl, totalReturnPct };
+}
+
+/** Account return minus SPY price return, in percentage points. */
+export function vsSpyFromReturns(
+  portfolioReturnPct: number | null,
+  spyReturnPct: number | null,
+): number | null {
+  if (portfolioReturnPct == null || spyReturnPct == null) return null;
+  return portfolioReturnPct - spyReturnPct;
+}
+
+/**
+ * Point the latest chart mark at the live account. The precomputed series
+ * does not include Tape Trader's closed options P&L; that figure arrives
+ * later in the day via spy-options-daily.json.
+ */
+export function alignLatestPointToAccount(
+  series: ComparisonPoint[],
+  totalValue: number,
+  startingCapital: number,
+): ComparisonPoint[] {
+  if (series.length === 0 || startingCapital <= 0) return series;
+  const portfolioReturnPct =
+    ((totalValue - startingCapital) / startingCapital) * 100;
+  const last = series[series.length - 1];
+  return [
+    ...series.slice(0, -1),
+    {
+      ...last,
+      portfolioValue: totalValue,
+      portfolioIndex: 100 + portfolioReturnPct,
+      portfolioReturnPct,
+    },
+  ];
+}
