@@ -1,18 +1,18 @@
 {
-  "fetchedAt": "2026-12-17T22:40:35.472Z",
+  "fetchedAt": "2026-12-18T18:39:59.188Z",
   "quotes": {
-    "LLY": 1325,
-    "LMT": 582.65,
-    "CVX": 196.74,
-    "BRK.B": 566.62,
-    "NVDA": 137.77,
-    "LIN": 492.24,
-    "MRK": 137.89,
-    "RTX": 196.59,
-    "PG": 171.9,
-    "GS": 814.51,
-    "NEE": 81.33,
-    "USFR": 50.46
+    "LLY": 1314.43,
+    "LMT": 599.44,
+    "CVX": 199.81,
+    "BRK.B": 573.98,
+    "NVDA": 138.89,
+    "LIN": 495.48,
+    "MRK": 136.68,
+    "RTX": 201.35,
+    "PG": 174.19,
+    "GS": 824.62,
+    "NEE": 82.24,
+    "USFR": 50.48
   },
   "liveCount": 27,
   "comparisonSeries": [
@@ -728,18 +728,18 @@
       "spyReturnPct": -5.188673143345028
     },
     {
-      "date": "2026-12-17",
-      "portfolioIndex": 93.13343940517225,
-      "spyIndex": 93.02873109711138,
-      "portfolioValue": 2794.0031821551675,
-      "spyValue": 2790.861932913341,
-      "portfolioReturnPct": -6.866560594827746,
-      "spyReturnPct": -6.9712689028886246
+      "date": "2026-12-18",
+      "portfolioIndex": 93.72656630596119,
+      "spyIndex": 93.88510148377165,
+      "portfolioValue": 2811.7969891788352,
+      "spyValue": 2816.5530445131494,
+      "portfolioReturnPct": -6.273433694038815,
+      "spyReturnPct": -6.114898516228351
     }
   ],
-  "vsSpyPct": 0.10470830806087861,
-  "portfolioReturnPct": -6.866560594827746,
-  "spyReturnPct": -6.9712689028886246,
+  "vsSpyPct": -0.15853517781046378,
+  "portfolioReturnPct": -6.273433694038815,
+  "spyReturnPct": -6.114898516228351,
   "startDate": "2026-08-10",
-  "endDate": "2026-12-17"
+  "endDate": "2026-12-18"
 }
