@@ -293,11 +293,11 @@ export function App({ marks }: Props) {
               </div>
               <div>
                 <dt>Flat</dt>
-                <dd>3:30 PM ET. Last new entry 3:27 PM ET. Nothing overnight.</dd>
+                <dd>3:30 PM ET. Last new entry is the 1:00 PM ET bar. Opposite-cross exits still run after 1:00 PM. Nothing overnight.</dd>
               </div>
               <div>
                 <dt>Limits</dt>
-                <dd>Max 1 open position. Day stops at −$300 realized.</dd>
+                <dd>Max 1 trade per day — one SPY option entry; no flip-entry on an opposite cross, no re-entry after a stop fill. Max 1 open position. Day stops at −$300 realized.</dd>
               </div>
             </dl>
 
