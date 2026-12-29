@@ -1,14 +1,46 @@
 {
-  "updatedAt": "2026-12-28T19:29:29-05:00",
+  "updatedAt": "2026-12-29T16:07:20-05:00",
   "account": "••8542",
   "strategy": "SPY 3m 9-EMA / VWAP cross, 1 DTE options",
   "monthToDate": {
-    "realizedPnl": 271.0,
-    "trades": 3,
-    "wins": 1,
+    "realizedPnl": 343.0,
+    "trades": 4,
+    "wins": 2,
     "losses": 2
   },
   "days": [
+    {
+      "date": "2026-12-29",
+      "realizedPnl": 72.0,
+      "wins": 1,
+      "losses": 0,
+      "endingBuyingPower": null,
+      "note": null,
+      "trades": [
+        {
+          "time": "09:56",
+          "action": "buy",
+          "type": "put",
+          "expiry": "2026-12-30",
+          "strike": 738,
+          "qty": 1,
+          "fill": 1.9,
+          "exitReason": null,
+          "pnl": null
+        },
+        {
+          "time": "15:38",
+          "action": "sell",
+          "type": "put",
+          "expiry": "2026-12-30",
+          "strike": 738,
+          "qty": 1,
+          "fill": 2.62,
+          "exitReason": "eod_flatten",
+          "pnl": 72.0
+        }
+      ]
+    },
     {
       "date": "2026-12-28",
       "realizedPnl": 0,
