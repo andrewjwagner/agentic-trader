@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T16:07:20-05:00",
+  "updatedAt": "2026-12-30T18:30:48-05:00",
   "account": "••8542",
   "strategy": "SPY 3m 9-EMA / VWAP cross, 1 DTE options",
   "monthToDate": {
@@ -9,6 +9,15 @@
     "losses": 2
   },
   "days": [
+    {
+      "date": "2026-12-30",
+      "realizedPnl": 0,
+      "wins": 0,
+      "losses": 0,
+      "endingBuyingPower": null,
+      "note": null,
+      "trades": []
+    },
     {
       "date": "2026-12-29",
       "realizedPnl": 72.0,
